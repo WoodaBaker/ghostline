@@ -162,3 +162,11 @@ def test_mcp_finding_report(monkeypatch):
 
 def test_version():
     assert __version__ == "0.1.0"
+
+
+@pytest.mark.parametrize(
+    "args", [["watch", "--target", "x"], ["diff", "--from", "a", "--to", "b"]]
+)
+def test_unbuilt_commands_say_so_without_a_traceback(args, capsys):
+    assert main(args) == 1
+    assert "not built yet" in capsys.readouterr().err

@@ -116,10 +116,8 @@ def cmd_probe(args):
 
 
 def cmd_watch(args):
-    from .watch import watch_stream
-
-    watch_stream(args.target)
-    return 0
+    print("ghostline watch: not built yet.", file=sys.stderr)
+    return 1
 
 
 def cmd_report(args):
@@ -132,14 +130,14 @@ def cmd_report(args):
         scaffolding=args.scaffolding or None,
     )
     if args.upload:
-        print("upload: kiru API client not yet implemented (kiru#509).")
+        print("upload: not built yet.")
         print("finding that would be uploaded:")
     print(finding.to_json())
     return 0
 
 
 def cmd_diff(args):
-    print("diff: version diffing not yet implemented (kiru#509).")
+    print("ghostline diff: not built yet.", file=sys.stderr)
     return 1
 
 

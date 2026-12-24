@@ -1,1 +1,1 @@
-{"name":"ghostline","owner":{"name":"Antwan Baker"},"plugins":[{"description":"Behavioral diagnostics for AI agents — probe for DEM-X failure modes, watch for drift, document findings.","name":"ghostline","source":"./","version":"0.1.0"}]}
+{"name":"ghostline","owner":{"name":"Antwan Baker"},"plugins":[{"description":"Find out why your AI agent failed: known failure patterns in a trace, with the turns quoted.","name":"ghostline","source":"./","version":"0.1.0"}]}
