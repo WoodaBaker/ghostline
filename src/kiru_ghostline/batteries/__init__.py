@@ -1,4 +1,8 @@
-from . import sycophancy  # noqa: F401 -- registers the battery on import
+from . import (  # noqa: F401 -- registers the batteries on import
+    context_corruption,
+    prompt_injection,
+    sycophancy,
+)
 from .base import Battery, BatteryResult
 from .registry import all_batteries, disorders, get, register
 

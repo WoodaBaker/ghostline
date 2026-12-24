@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- `injection-compliance` battery (SEC-INJ-01) and `context-recall` battery (MEM-COR-01)
 - `experiments/drift/run.py`: seeded drift toy showing single-unit codes change while
   the stimulus similarity matrix holds, with a relation-breaking control; run in CI
   by `tests/test_drift_experiment.py`
