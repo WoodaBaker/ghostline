@@ -8,6 +8,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- `ghostline screen`: find known failure patterns in a recorded trace, with quoted evidence. Reads Langfuse and LangSmith exports, message lists, ghostline.v1 JSONL and transcripts
+- `screen_trace` MCP tool
 - Full MIT license text in LICENSE file
 - CONTRIBUTING.md with contribution guidelines
 - SECURITY.md with security policy and vulnerability reporting

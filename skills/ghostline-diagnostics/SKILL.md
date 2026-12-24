@@ -2,10 +2,12 @@
 
 You can run behavioral diagnostics on AI agents using the Ghostline toolkit.
 Two surfaces: the `ghostline` CLI (batteries run where the agent lives) and
-the `ghostline` MCP server (`probe_disorder`, `finding_report` tools).
+the `ghostline` MCP server (`screen_trace`, `probe_disorder`, `finding_report` tools).
 
 ## When to use
 
+- The user has a trace, transcript or Langfuse/LangSmith export of a run that went
+  wrong and wants to know why. Start with `screen`.
 - The user asks to check an agent for a failure mode (goal drift, sycophancy,
   context corruption, prompt injection, boundary bypass).
 - The user describes agent misbehavior and wants a DEM-X differential.
@@ -17,11 +19,14 @@ Prefer the MCP tools when available -- they wrap the same battery registry
 as the CLI. For local runs:
 
 ```bash
+ghostline screen trace.json
 ghostline probe --target <agent> --disorders sycophancy-flip
 ghostline report --behavior "..." --model <id> [--upload]
 ```
 
 Key facts:
+- `screen` matches text patterns. Report its quotes and its "confirm" questions, and
+  never present "no findings" as proof the run was healthy.
 - Batteries are independent; run one, a few, or all. `--max-calls` caps spend.
 - Exit code 2 from `probe` means a disorder signal was detected.
 - `report --upload` to kiru is opt-in and not yet wired (kiru#509).
