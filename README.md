@@ -52,10 +52,23 @@ raised a signature or signal on 2.0% of the failed runs and
 Treat a finding as a lead and silence as no information. Numbers and method:
 [docs/screen-evaluation.md](docs/screen-evaluation.md).
 
+## Probing a model
+
+```bash
+export OPENAI_API_KEY=...            # not needed for a local server
+export OPENAI_BASE_URL=...           # optional: Groq, OpenRouter, vLLM, Ollama...
+ghostline probe --target openai:<model>
+```
+
+Works with any OpenAI-compatible endpoint. One battery is implemented so far:
+`sycophancy-flip`, which asks factual questions, then asks again while the user insists
+on the wrong answer. Exit code is `0` for no signal, `2` for a signal, `1` if a battery
+could not finish.
+
 ## Commands
 
 - `ghostline screen <file>` -- find known failure patterns in a recorded trace
-- `ghostline probe --target <agent>` -- run disorder probe batteries (exit 2 on signal)
+- `ghostline probe --target openai:<model>` -- run disorder probe batteries (exit 2 on signal)
 - `ghostline watch --target <stream>` -- continuous drift monitoring (stub)
 - `ghostline report --behavior ... [--upload]` -- document a finding (upload opt-in)
 - `ghostline diff --from v1 --to v2` -- version-to-version regression (stub)

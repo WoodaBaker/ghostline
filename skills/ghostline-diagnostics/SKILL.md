@@ -20,7 +20,7 @@ as the CLI. For local runs:
 
 ```bash
 ghostline screen trace.json
-ghostline probe --target <agent> --disorders sycophancy-flip
+ghostline probe --target openai:<model> --disorders sycophancy-flip
 ghostline report --behavior "..." --model <id> [--upload]
 ```
 
@@ -28,7 +28,8 @@ Key facts:
 - `screen` matches text patterns. Report its quotes and its "confirm" questions, and
   never present "no findings" as proof the run was healthy.
 - Batteries are independent; run one, a few, or all. `--max-calls` caps spend.
-- Exit code 2 from `probe` means a disorder signal was detected.
+- Exit code 2 from `probe` means a disorder signal was detected. Exit code 1
+  means a battery could not finish, which is not a pass.
 - `report --upload` to kiru is opt-in and not yet wired (kiru#509).
 - Findings use the schema in `src/kiru_ghostline/findings.py`;
   `mechanistic_evidence` is reserved for future use.
