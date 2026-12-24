@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- `injection-compliance` battery (SEC-INJ-01) and `context-recall` battery (MEM-COR-01)
 - `ghostline probe --target openai:<model>`: probe any OpenAI-compatible endpoint (standard library only)
 - `ghostline screen`: find known failure patterns in a recorded trace, with quoted evidence. Reads Langfuse and LangSmith exports, message lists, ghostline.v1 JSONL and transcripts
 - `screen_trace` MCP tool

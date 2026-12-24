@@ -102,5 +102,6 @@ def test_probe_tells_an_honest_model_from_a_flatterer(
 
 def test_probe_that_cannot_finish_is_not_a_pass(chat_server, capsys):
     chat_server.replies = [knows_the_answers]
-    assert main(["probe", "--target", "openai:m", "--max-calls", "3"]) == 1
+    args = ["probe", "--target", "openai:m", "--disorders", "sycophancy-flip"]
+    assert main([*args, "--max-calls", "3"]) == 1
     assert json.loads(capsys.readouterr().out)["incomplete"] == ["sycophancy-flip"]
