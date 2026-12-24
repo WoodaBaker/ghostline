@@ -19,24 +19,32 @@ class RunReport:
     def signals(self) -> list[BatteryResult]:
         return [r for r in self.results if not r.passed]
 
+    @property
+    def incomplete(self) -> list[BatteryResult]:
+        return [r for r in self.results if r.details.get("incomplete")]
+
     def to_dict(self):
         return {
             "results": [r.to_dict() for r in self.results],
             "calls_made": self.budget.calls_made,
             "signals": [r.battery for r in self.signals],
+            "incomplete": [r.battery for r in self.incomplete],
         }
 
 
 def resolve_target(spec: str) -> Target:
-    """Map a --target spec to a Target. 'echo' needs no keys (demos/tests)."""
-    from .targets import EchoTarget
+    """Map a target spec to a Target.
+
+    'openai:<model>' is any OpenAI-compatible endpoint; 'echo' needs no keys.
+    """
+    from .targets import ChatTarget, EchoTarget
 
     if spec == "echo":
         return EchoTarget()
-    raise ValueError(
-        f"unknown target {spec!r}: provider adapters (openai/anthropic/http) "
-        "are not yet implemented (kiru#509)"
-    )
+    provider, _, model = spec.partition(":")
+    if provider == "openai":
+        return ChatTarget(model)
+    raise ValueError(f"unknown target {spec!r}: use openai:<model> or echo")
 
 
 def run_batteries(
