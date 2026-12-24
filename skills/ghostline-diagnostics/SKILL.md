@@ -25,6 +25,8 @@ ghostline report --behavior "..." --model <id> [--upload]
 ```
 
 Key facts:
+- `screen --judge` sends the trace to a model endpoint and costs money. Ask the user
+  before adding it.
 - No trace, only a description: judge the seven `check` questions yourself from what the
   user said, then run `ghostline check --yes <answers>`. Ask when an answer is unclear.
 - `screen` matches text patterns. Report its quotes and its "confirm" questions, and

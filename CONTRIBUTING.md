@@ -36,6 +36,7 @@ ruff format --check .
 src/kiru_ghostline/
 ├── cli.py          # every command
 ├── screen.py       # trace rules: text in, findings with quotes out
+├── judge.py        # optional model judge; keeps only findings it can quote
 ├── exports.py      # Langfuse / LangSmith / ghostline.v1 -> messages
 ├── check.py        # the seven yes/no questions
 ├── runner.py       # picks batteries, shares the call budget

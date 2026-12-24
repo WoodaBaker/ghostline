@@ -101,6 +101,27 @@ For `check`, pass the answers instead of being asked:
 </details>
 
 <details>
+<summary><b>Ask a model too (experimental)</b></summary>
+<br>
+
+```bash
+ghostline screen trace.json --judge openai:<model>
+```
+
+The judge can catch what rules can't, such as a broken policy or a false claim. A
+failure that changed the result is reported as `judged`. A slip that left the result
+right is an `exposure`.
+
+**Early numbers, small sample.** On 60 held-out benchmark runs, one strong model flagged
+18 of 30 failed runs and 2 of 30 passing ones. Cheaper models have not been scored.
+[Numbers, method and limits.](docs/screen-evaluation.md)
+
+It sends the trace to the endpoint you configure, on your key, and stops after
+`--max-calls` (default 20). Findings whose quotes are not in the trace are dropped.
+
+</details>
+
+<details>
 <summary><b>Probe a model</b></summary>
 <br>
 

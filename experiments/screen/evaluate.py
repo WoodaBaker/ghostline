@@ -20,8 +20,14 @@ def labeled_runs(path):
     """(messages, passed) for each run in a result file of either benchmark."""
     data = json.loads(Path(path).read_text(encoding="utf-8"))
     if isinstance(data, dict) and "simulations" in data:
+        # The agent's rules are stored once per file, outside the messages.
+        rules = data["info"]["environment_info"]["policy"]
+        system = {"role": "system", "content": rules}
         for run in data["simulations"]:
-            yield run["messages"], (run.get("reward_info") or {}).get("reward") == 1
+            yield (
+                [system, *run["messages"]],
+                (run.get("reward_info") or {}).get("reward") == 1,
+            )
     elif isinstance(data, list) and data and "traj" in data[0]:
         for run in data:
             yield run["traj"], run["reward"] == 1

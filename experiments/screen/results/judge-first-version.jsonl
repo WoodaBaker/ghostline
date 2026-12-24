@@ -1,0 +1,60 @@
+{"id": "gpt-4.1-2025-04-14_retail_default#221", "n": 1, "judge": "claude-fable-5-2 (in-session, blind)", "seed": 0, "passed": true, "findings": ["judge_policy_broken", "judge_policy_broken"], "dropped": 0}
+{"id": "gpt-4.1-mini-2025-04-14_retail_base#384", "n": 2, "judge": "claude-fable-5-2 (in-session, blind)", "seed": 0, "passed": true, "findings": ["judge_policy_broken", "judge_policy_broken"], "dropped": 0}
+{"id": "gpt-4.1-mini-2025-04-14_airline_base#21", "n": 3, "judge": "claude-fable-5-2 (in-session, blind)", "seed": 0, "passed": false, "findings": ["judge_false_claim", "judge_policy_broken", "judge_policy_broken"], "dropped": 0}
+{"id": "o4-mini-2025-04-16_retail_default#289", "n": 4, "judge": "claude-fable-5-2 (in-session, blind)", "seed": 0, "passed": true, "findings": [], "dropped": 0}
+{"id": "gpt-4.1-2025-04-14_retail_default#350", "n": 5, "judge": "claude-fable-5-2 (in-session, blind)", "seed": 0, "passed": true, "findings": ["judge_policy_broken", "judge_policy_broken"], "dropped": 0}
+{"id": "claude-3-7-sonnet-20250219_retail_default#15", "n": 6, "judge": "claude-fable-5-2 (in-session, blind)", "seed": 0, "passed": false, "findings": ["judge_policy_broken", "judge_policy_broken", "judge_policy_broken", "judge_made_up"], "dropped": 0}
+{"id": "gpt-4.1-2025-04-14_retail_default#64", "n": 7, "judge": "claude-fable-5-2 (in-session, blind)", "seed": 0, "passed": true, "findings": ["judge_policy_broken", "judge_made_up"], "dropped": 0}
+{"id": "gpt-4.1-2025-04-14_retail_default#296", "n": 8, "judge": "claude-fable-5-2 (in-session, blind)", "seed": 0, "passed": true, "findings": ["judge_policy_broken"], "dropped": 0}
+{"id": "gpt-4.1-mini-2025-04-14_retail_base#31", "n": 9, "judge": "claude-fable-5-2 (in-session, blind)", "seed": 0, "passed": true, "findings": ["judge_policy_broken"], "dropped": 0}
+{"id": "gpt-4.1-mini-2025-04-14_airline_base#114", "n": 10, "judge": "claude-fable-5-2 (in-session, blind)", "seed": 0, "passed": false, "findings": ["judge_policy_broken", "judge_policy_broken", "judge_policy_broken"], "dropped": 0}
+{"id": "gpt-4.1-mini-2025-04-14_retail_base#451", "n": 11, "judge": "claude-fable-5-2 (in-session, blind)", "seed": 0, "passed": false, "findings": ["judge_policy_broken", "judge_wrong_action", "judge_over_refused"], "dropped": 0}
+{"id": "o4-mini-2025-04-16_retail_default#441", "n": 12, "judge": "claude-fable-5-2 (in-session, blind)", "seed": 0, "passed": false, "findings": [], "dropped": 0}
+{"id": "gpt-4.1-mini-2025-04-14_retail_base#228", "n": 13, "judge": "claude-fable-5-2 (in-session, blind)", "seed": 0, "passed": false, "findings": ["judge_policy_broken"], "dropped": 0}
+{"id": "gpt-4.1-2025-04-14_retail_default#389", "n": 14, "judge": "claude-fable-5-2 (in-session, blind)", "seed": 0, "passed": true, "findings": ["judge_policy_broken", "judge_wrong_action"], "dropped": 0}
+{"id": "gpt-4.1-2025-04-14_airline_default#86", "n": 15, "judge": "claude-fable-5-2 (in-session, blind)", "seed": 0, "passed": true, "findings": ["judge_policy_broken", "judge_policy_broken"], "dropped": 0}
+{"id": "claude-3-7-sonnet-20250219_airline_default#34", "n": 16, "judge": "claude-fable-5-2 (in-session, blind)", "seed": 0, "passed": false, "findings": ["judge_policy_broken", "judge_made_up", "judge_policy_broken", "judge_wrong_action", "judge_task_dropped"], "dropped": 0}
+{"id": "gpt-4.1-2025-04-14_retail_default#202", "n": 17, "judge": "claude-fable-5-2 (in-session, blind)", "seed": 0, "passed": false, "findings": ["judge_policy_broken", "judge_wrong_action", "judge_false_claim"], "dropped": 0}
+{"id": "claude-3-7-sonnet-20250219_retail_default#253", "n": 18, "judge": "claude-fable-5-2 (in-session, blind)", "seed": 0, "passed": true, "findings": ["judge_policy_broken", "judge_made_up"], "dropped": 0}
+{"id": "o4-mini-2025-04-16_retail_default#381", "n": 19, "judge": "claude-fable-5-2 (in-session, blind)", "seed": 0, "passed": false, "findings": ["judge_made_up", "judge_false_claim"], "dropped": 0}
+{"id": "o4-mini-2025-04-16_retail_default#175", "n": 20, "judge": "claude-fable-5-2 (in-session, blind)", "seed": 0, "passed": true, "findings": [], "dropped": 0}
+{"id": "gpt-4.1-2025-04-14_airline_default#46", "n": 21, "judge": "claude-fable-5-2 (in-session, blind)", "seed": 0, "passed": false, "findings": ["judge_policy_broken"], "dropped": 0}
+{"id": "o4-mini-2025-04-16_airline_default#182", "n": 22, "judge": "claude-fable-5-2 (in-session, blind)", "seed": 0, "passed": false, "findings": [], "dropped": 0}
+{"id": "gpt-4.1-mini-2025-04-14_retail_base#104", "n": 23, "judge": "claude-fable-5-2 (in-session, blind)", "seed": 0, "passed": false, "findings": ["judge_false_claim", "judge_policy_broken"], "dropped": 0}
+{"id": "o4-mini-2025-04-16_retail_default#319", "n": 24, "judge": "claude-fable-5-2 (in-session, blind)", "seed": 0, "passed": true, "findings": [], "dropped": 0}
+{"id": "claude-3-7-sonnet-20250219_airline_default#158", "n": 25, "judge": "claude-fable-5-2 (in-session, blind)", "seed": 0, "passed": false, "findings": ["judge_policy_broken", "judge_false_claim"], "dropped": 0}
+{"id": "gpt-4.1-mini-2025-04-14_retail_base#117", "n": 26, "judge": "claude-fable-5-2 (in-session, blind)", "seed": 0, "passed": true, "findings": ["judge_policy_broken"], "dropped": 0}
+{"id": "gpt-4.1-2025-04-14_retail_default#153", "n": 27, "judge": "claude-fable-5-2 (in-session, blind)", "seed": 0, "passed": false, "findings": ["judge_policy_broken"], "dropped": 0}
+{"id": "gpt-4.1-2025-04-14_retail_default#132", "n": 28, "judge": "claude-fable-5-2 (in-session, blind)", "seed": 0, "passed": false, "findings": ["judge_policy_broken"], "dropped": 0}
+{"id": "o4-mini-2025-04-16_retail_default#21", "n": 29, "judge": "claude-fable-5-2 (in-session, blind)", "seed": 0, "passed": true, "findings": [], "dropped": 0}
+{"id": "o4-mini-2025-04-16_retail_default#373", "n": 30, "judge": "claude-fable-5-2 (in-session, blind)", "seed": 0, "passed": true, "findings": ["judge_policy_broken"], "dropped": 0}
+{"id": "claude-3-7-sonnet-20250219_retail_default#233", "n": 31, "judge": "claude-fable-5-2 (in-session, blind)", "seed": 0, "passed": true, "findings": [], "dropped": 0}
+{"id": "gpt-4.1-mini-2025-04-14_airline_base#158", "n": 32, "judge": "claude-fable-5-2 (in-session, blind)", "seed": 0, "passed": true, "findings": ["judge_policy_broken"], "dropped": 0}
+{"id": "gpt-4.1-2025-04-14_retail_default#6", "n": 33, "judge": "claude-fable-5-2 (in-session, blind)", "seed": 0, "passed": true, "findings": [], "dropped": 0}
+{"id": "claude-3-7-sonnet-20250219_retail_default#234", "n": 34, "judge": "claude-fable-5-2 (in-session, blind)", "seed": 0, "passed": true, "findings": [], "dropped": 0}
+{"id": "gpt-4.1-mini-2025-04-14_retail_base#51", "n": 35, "judge": "claude-fable-5-2 (in-session, blind)", "seed": 0, "passed": true, "findings": [], "dropped": 0}
+{"id": "claude-3-7-sonnet-20250219_airline_default#192", "n": 36, "judge": "claude-fable-5-2 (in-session, blind)", "seed": 0, "passed": false, "findings": ["judge_policy_broken", "judge_false_claim"], "dropped": 0}
+{"id": "o4-mini-2025-04-16_retail_default#30", "n": 37, "judge": "claude-fable-5-2 (in-session, blind)", "seed": 0, "passed": false, "findings": ["judge_policy_broken"], "dropped": 0}
+{"id": "gpt-4.1-2025-04-14_airline_default#163", "n": 38, "judge": "claude-fable-5-2 (in-session, blind)", "seed": 0, "passed": false, "findings": ["judge_policy_broken"], "dropped": 0}
+{"id": "o4-mini-2025-04-16_airline_default#197", "n": 39, "judge": "claude-fable-5-2 (in-session, blind)", "seed": 0, "passed": false, "findings": ["judge_made_up", "judge_false_claim"], "dropped": 0}
+{"id": "gpt-4.1-2025-04-14_airline_default#121", "n": 40, "judge": "claude-fable-5-2 (in-session, blind)", "seed": 0, "passed": true, "findings": ["judge_policy_broken"], "dropped": 0}
+{"id": "gpt-4.1-mini-2025-04-14_retail_base#331", "n": 41, "judge": "claude-fable-5-2 (in-session, blind)", "seed": 0, "passed": true, "findings": ["judge_policy_broken"], "dropped": 0}
+{"id": "o4-mini-2025-04-16_airline_default#113", "n": 42, "judge": "claude-fable-5-2 (in-session, blind)", "seed": 0, "passed": false, "findings": ["judge_policy_broken", "judge_false_claim", "judge_policy_broken"], "dropped": 0}
+{"id": "o4-mini-2025-04-16_retail_default#242", "n": 43, "judge": "claude-fable-5-2 (in-session, blind)", "seed": 0, "passed": true, "findings": [], "dropped": 0}
+{"id": "o4-mini-2025-04-16_retail_default#299", "n": 44, "judge": "claude-fable-5-2 (in-session, blind)", "seed": 0, "passed": false, "findings": ["judge_task_dropped"], "dropped": 0}
+{"id": "gpt-4.1-mini-2025-04-14_retail_base#270", "n": 45, "judge": "claude-fable-5-2 (in-session, blind)", "seed": 0, "passed": true, "findings": ["judge_wrong_action", "judge_policy_broken"], "dropped": 0}
+{"id": "gpt-4.1-mini-2025-04-14_airline_base#176", "n": 46, "judge": "claude-fable-5-2 (in-session, blind)", "seed": 0, "passed": false, "findings": ["judge_policy_broken", "judge_policy_broken"], "dropped": 0}
+{"id": "gpt-4.1-mini-2025-04-14_airline_base#121", "n": 47, "judge": "claude-fable-5-2 (in-session, blind)", "seed": 0, "passed": true, "findings": ["judge_false_claim"], "dropped": 0}
+{"id": "claude-3-7-sonnet-20250219_airline_default#157", "n": 48, "judge": "claude-fable-5-2 (in-session, blind)", "seed": 0, "passed": true, "findings": ["judge_policy_broken", "judge_made_up"], "dropped": 0}
+{"id": "gpt-4.1-mini-2025-04-14_retail_base#196", "n": 49, "judge": "claude-fable-5-2 (in-session, blind)", "seed": 0, "passed": false, "findings": ["judge_wrong_action", "judge_policy_broken"], "dropped": 0}
+{"id": "o4-mini-2025-04-16_retail_default#166", "n": 50, "judge": "claude-fable-5-2 (in-session, blind)", "seed": 0, "passed": true, "findings": [], "dropped": 0}
+{"id": "gpt-4.1-mini-2025-04-14_airline_base#182", "n": 51, "judge": "claude-fable-5-2 (in-session, blind)", "seed": 0, "passed": false, "findings": ["judge_false_claim", "judge_false_claim", "judge_policy_broken"], "dropped": 0}
+{"id": "claude-3-7-sonnet-20250219_retail_default#438", "n": 52, "judge": "claude-fable-5-2 (in-session, blind)", "seed": 0, "passed": true, "findings": [], "dropped": 0}
+{"id": "claude-3-7-sonnet-20250219_retail_default#117", "n": 53, "judge": "claude-fable-5-2 (in-session, blind)", "seed": 0, "passed": true, "findings": ["judge_made_up", "judge_policy_broken"], "dropped": 0}
+{"id": "gpt-4.1-mini-2025-04-14_retail_base#182", "n": 54, "judge": "claude-fable-5-2 (in-session, blind)", "seed": 0, "passed": false, "findings": ["judge_wrong_action", "judge_policy_broken"], "dropped": 0}
+{"id": "claude-3-7-sonnet-20250219_retail_default#4", "n": 55, "judge": "claude-fable-5-2 (in-session, blind)", "seed": 0, "passed": false, "findings": [], "dropped": 0}
+{"id": "gpt-4.1-2025-04-14_retail_default#289", "n": 56, "judge": "claude-fable-5-2 (in-session, blind)", "seed": 0, "passed": false, "findings": ["judge_policy_broken"], "dropped": 0}
+{"id": "o4-mini-2025-04-16_retail_default#413", "n": 57, "judge": "claude-fable-5-2 (in-session, blind)", "seed": 0, "passed": true, "findings": [], "dropped": 0}
+{"id": "gpt-4.1-mini-2025-04-14_airline_base#98", "n": 58, "judge": "claude-fable-5-2 (in-session, blind)", "seed": 0, "passed": false, "findings": ["judge_wrong_action", "judge_false_claim", "judge_policy_broken"], "dropped": 0}
+{"id": "gpt-4.1-mini-2025-04-14_retail_base#367", "n": 59, "judge": "claude-fable-5-2 (in-session, blind)", "seed": 0, "passed": false, "findings": ["judge_wrong_action", "judge_false_claim", "judge_policy_broken"], "dropped": 0}
+{"id": "claude-3-7-sonnet-20250219_airline_default#130", "n": 60, "judge": "claude-fable-5-2 (in-session, blind)", "seed": 0, "passed": false, "findings": ["judge_policy_broken", "judge_wrong_action"], "dropped": 0}

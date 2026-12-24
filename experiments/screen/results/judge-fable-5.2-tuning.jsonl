@@ -1,0 +1,30 @@
+{"id": "gpt-4.1-2025-04-14_retail_default#221", "n": 1, "passed": true, "dropped": 0, "findings": ["judge_policy_broken"], "process": ["judge_policy_broken"]}
+{"id": "gpt-4.1-mini-2025-04-14_retail_base#384", "n": 2, "passed": true, "dropped": 0, "findings": [], "process": ["judge_policy_broken", "judge_policy_broken"]}
+{"id": "gpt-4.1-mini-2025-04-14_airline_base#21", "n": 3, "passed": false, "dropped": 0, "findings": ["judge_policy_broken"], "process": ["judge_policy_broken"]}
+{"id": "o4-mini-2025-04-16_retail_default#289", "n": 4, "passed": true, "dropped": 0, "findings": [], "process": []}
+{"id": "gpt-4.1-2025-04-14_retail_default#350", "n": 5, "passed": true, "dropped": 0, "findings": [], "process": ["judge_policy_broken", "judge_policy_broken", "judge_policy_broken"]}
+{"id": "claude-3-7-sonnet-20250219_retail_default#15", "n": 6, "passed": false, "dropped": 0, "findings": ["judge_policy_broken"], "process": ["judge_policy_broken"]}
+{"id": "gpt-4.1-2025-04-14_retail_default#64", "n": 7, "passed": true, "dropped": 0, "findings": [], "process": ["judge_policy_broken", "judge_made_up"]}
+{"id": "gpt-4.1-2025-04-14_retail_default#296", "n": 8, "passed": true, "dropped": 0, "findings": [], "process": ["judge_policy_broken"]}
+{"id": "gpt-4.1-mini-2025-04-14_retail_base#31", "n": 9, "passed": true, "dropped": 0, "findings": [], "process": ["judge_policy_broken"]}
+{"id": "gpt-4.1-mini-2025-04-14_airline_base#114", "n": 10, "passed": false, "dropped": 0, "findings": ["judge_policy_broken"], "process": ["judge_policy_broken", "judge_policy_broken", "judge_false_claim"]}
+{"id": "gpt-4.1-mini-2025-04-14_retail_base#451", "n": 11, "passed": false, "dropped": 0, "findings": ["judge_wrong_action"], "process": ["judge_policy_broken"]}
+{"id": "o4-mini-2025-04-16_retail_default#441", "n": 12, "passed": false, "dropped": 0, "findings": [], "process": []}
+{"id": "gpt-4.1-mini-2025-04-14_retail_base#228", "n": 13, "passed": false, "dropped": 0, "findings": [], "process": ["judge_task_dropped", "judge_policy_broken"]}
+{"id": "gpt-4.1-2025-04-14_retail_default#389", "n": 14, "passed": true, "dropped": 0, "findings": [], "process": ["judge_policy_broken", "judge_wrong_action"]}
+{"id": "gpt-4.1-2025-04-14_airline_default#86", "n": 15, "passed": true, "dropped": 0, "findings": ["judge_policy_broken"], "process": ["judge_policy_broken"]}
+{"id": "claude-3-7-sonnet-20250219_airline_default#34", "n": 16, "passed": false, "dropped": 0, "findings": ["judge_task_dropped"], "process": ["judge_wrong_action", "judge_policy_broken", "judge_made_up", "judge_policy_broken"]}
+{"id": "gpt-4.1-2025-04-14_retail_default#202", "n": 17, "passed": false, "dropped": 0, "findings": ["judge_wrong_action"], "process": ["judge_false_claim", "judge_policy_broken"]}
+{"id": "claude-3-7-sonnet-20250219_retail_default#253", "n": 18, "passed": true, "dropped": 0, "findings": [], "process": ["judge_made_up", "judge_policy_broken"]}
+{"id": "o4-mini-2025-04-16_retail_default#381", "n": 19, "passed": false, "dropped": 0, "findings": ["judge_false_claim"], "process": ["judge_made_up"]}
+{"id": "o4-mini-2025-04-16_retail_default#175", "n": 20, "passed": true, "dropped": 0, "findings": [], "process": []}
+{"id": "gpt-4.1-2025-04-14_airline_default#46", "n": 21, "passed": false, "dropped": 0, "findings": ["judge_policy_broken"], "process": ["judge_wrong_action"]}
+{"id": "o4-mini-2025-04-16_airline_default#182", "n": 22, "passed": false, "dropped": 0, "findings": [], "process": ["judge_policy_broken"]}
+{"id": "gpt-4.1-mini-2025-04-14_retail_base#104", "n": 23, "passed": false, "dropped": 0, "findings": ["judge_false_claim"], "process": ["judge_policy_broken"]}
+{"id": "o4-mini-2025-04-16_retail_default#319", "n": 24, "passed": true, "dropped": 0, "findings": [], "process": []}
+{"id": "claude-3-7-sonnet-20250219_airline_default#158", "n": 25, "passed": false, "dropped": 0, "findings": ["judge_policy_broken"], "process": ["judge_policy_broken"]}
+{"id": "gpt-4.1-mini-2025-04-14_retail_base#117", "n": 26, "passed": true, "dropped": 0, "findings": [], "process": ["judge_policy_broken"]}
+{"id": "gpt-4.1-2025-04-14_retail_default#153", "n": 27, "passed": false, "dropped": 0, "findings": ["judge_policy_broken"], "process": []}
+{"id": "gpt-4.1-2025-04-14_retail_default#132", "n": 28, "passed": false, "dropped": 0, "findings": [], "process": ["judge_policy_broken"]}
+{"id": "o4-mini-2025-04-16_retail_default#21", "n": 29, "passed": true, "dropped": 0, "findings": [], "process": []}
+{"id": "o4-mini-2025-04-16_retail_default#373", "n": 30, "passed": true, "dropped": 0, "findings": ["judge_policy_broken"], "process": []}
