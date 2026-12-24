@@ -52,6 +52,18 @@ raised a signature or signal on 2.0% of the failed runs and
 Treat a finding as a lead and silence as no information. Numbers and method:
 [docs/screen-evaluation.md](docs/screen-evaluation.md).
 
+### Asking a model too (experimental)
+
+```bash
+ghostline screen trace.json --judge openai:<model>
+```
+
+The judge can catch what rules cannot, such as a broken policy or a false claim. It
+sends the trace to the endpoint you configure, on your key, and stops after
+`--max-calls` (default 20). Every finding must quote the trace, and findings whose
+quotes are not there are dropped. **It has not been scored yet**, so do not rely on it;
+see [docs/screen-evaluation.md](docs/screen-evaluation.md).
+
 ## Probing a model
 
 ```bash
@@ -79,6 +91,7 @@ could not finish.
 src/kiru_ghostline/
 ├── cli.py            # screen / probe / watch / report / diff
 ├── screen.py         # trace detectors: text in, findings with quotes out
+├── judge.py          # optional model judge; keeps only findings it can quote
 ├── exports.py        # Langfuse / LangSmith / ghostline.v1 -> messages
 ├── runner.py         # battery selection, shared budget, RunReport
 ├── targets/          # Target interface + Budget; scripted targets for tests

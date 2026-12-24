@@ -28,18 +28,61 @@ def cmd_screen(args):
         return 1
 
     results = [(run, None if run.error else screen(run.turns)) for run in runs]
+    unjudged = 0
+    if args.judge:
+        try:
+            results, unjudged = _add_judge(results, name, args)
+        except ValueError as exc:
+            print(f"ghostline screen: {exc}", file=sys.stderr)
+            return 1
     if args.format == "json":
         report = {"source": name, "runs": [_run_dict(*r) for r in results]}
         print(json.dumps(report, indent=2, ensure_ascii=False))
     else:
         _print_screen(name, results)
 
-    failing = {"signature", "signal"} | ({"exposure"} if args.strict else set())
+    failing = {"signature", "signal", "judged"} | (
+        {"exposure"} if args.strict else set()
+    )
     if any(
         f.tier in failing for _, result in results if result for f in result.findings
     ):
         return 2
-    return 1 if any(run.error for run in runs) else 0
+    return 1 if unjudged or any(run.error for run in runs) else 0
+
+
+def _add_judge(results, name, args):
+    """Judge every readable run. Returns the merged results and how many failed."""
+    from dataclasses import replace
+
+    from .judge import JudgeError, judge
+    from .runner import resolve_target
+    from .targets import Budget, BudgetExhausted, TargetError
+
+    target = resolve_target(args.judge)
+    budget = Budget(args.max_calls)
+    readable = sum(r is not None for _, r in results)
+    where = getattr(target, "host", target.name)
+    print(f"Sending {readable} run(s) to {where} ({args.judge}).", file=sys.stderr)
+
+    merged, unjudged = [], 0
+    for run, result in results:
+        if result is not None:
+            try:
+                verdict = judge(run.turns, target, budget)
+            except (JudgeError, TargetError, BudgetExhausted) as exc:
+                unjudged += 1
+                print(f"not judged {run.run_id or name}: {exc}", file=sys.stderr)
+            else:
+                result = replace(result, findings=result.findings + verdict.findings)
+                if verdict.dropped:
+                    print(
+                        f"{run.run_id or name}: dropped {verdict.dropped} finding(s) "
+                        "whose evidence is not in the trace",
+                        file=sys.stderr,
+                    )
+        merged.append((run, result))
+    return merged, unjudged
 
 
 def _run_dict(run, result):
@@ -61,6 +104,8 @@ def _print_screen(name, results):
         for f in result.findings:
             code = f" [{f.related_code}]" if f.related_code else ""
             print(f"\n  {f.tier}: {f.title}{code}")
+            if f.tier == "judged":
+                print(f"    {f.summary}")
             for e in f.evidence:
                 print(f"    turn {e.turn} {e.role}: {e.quote}")
             for question in f.confirm:
@@ -136,6 +181,14 @@ def build_parser():
         "--strict",
         action="store_true",
         help="Also exit 2 on exposure findings, which need a human to confirm.",
+    )
+    p.add_argument(
+        "--judge",
+        metavar="TARGET",
+        help="Also ask a model, e.g. openai:<model>. Sends the trace to that endpoint.",
+    )
+    p.add_argument(
+        "--max-calls", type=int, default=20, help="Model-call budget for --judge."
     )
     p.set_defaults(func=cmd_screen)
 

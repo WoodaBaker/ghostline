@@ -25,6 +25,8 @@ ghostline report --behavior "..." --model <id> [--upload]
 ```
 
 Key facts:
+- `screen --judge` sends the trace to a model endpoint and costs money. Ask the user
+  before adding it.
 - `screen` matches text patterns. Report its quotes and its "confirm" questions, and
   never present "no findings" as proof the run was healthy.
 - Batteries are independent; run one, a few, or all. `--max-calls` caps spend.

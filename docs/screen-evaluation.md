@@ -36,6 +36,22 @@ The first version flagged reversal on 17 tau-bench runs. The sampled ones were m
 politeness before a held position ("I apologize, but I cannot..."). It also flagged 291
 runs for having no final answer, mostly handoffs to a human. Both rules were narrowed.
 
+## The model judge: not scored yet
+
+`--judge` is built but unmeasured. The bar was set before scoring any model, on the
+held-out tau2-bench runs: flag at least **30%** of failed runs and at most **10%** of
+passing ones. If no reasonably priced model meets it, the option should be removed.
+
+```bash
+python experiments/screen/evaluate_judge.py --judge openai:<model> \
+    --per-class 100 --out judge.jsonl <tau2-bench>/data/tau2/results/final/*_{airline,retail}_*.json
+```
+
+200 runs is about 970,000 input tokens. `--dry-run` prints the size and calls nothing.
+
+One known limit: a benchmark pass means the final state was right, not that every step
+was, so some flags on passing runs may be real slips.
+
 ## Reproduce
 
 ```bash
