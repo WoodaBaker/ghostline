@@ -30,6 +30,25 @@ ruff format --check .
 3. Decorate with `@register`, import it in `batteries/__init__.py`.
 4. Test against `ScriptedTarget` -- no API keys needed.
 
+## Where Things Are
+
+```
+src/kiru_ghostline/
+├── cli.py          # every command
+├── screen.py       # trace rules: text in, findings with quotes out
+├── judge.py        # optional model judge; keeps only findings it can quote
+├── exports.py      # Langfuse / LangSmith / ghostline.v1 -> messages
+├── check.py        # the seven yes/no questions
+├── runner.py       # picks batteries, shares the call budget
+├── targets/        # model endpoints, and stand-ins for tests
+├── batteries/      # one probe per disorder (goal_drift, boundary_bypass are stubs)
+└── mcp_server.py   # MCP tools
+experiments/        # scoring scripts, and a drift demo
+```
+
+Kiru runs its own copy of `screen.py` and `exports.py`, so keep both free of imports from
+the rest of the package.
+
 ## Code Style
 
 - Follow PEP 8 guidelines
