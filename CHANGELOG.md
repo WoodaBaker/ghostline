@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- `ghostline probe --target openai:<model>`: probe any OpenAI-compatible endpoint (standard library only)
 - `ghostline screen`: find known failure patterns in a recorded trace, with quoted evidence. Reads Langfuse and LangSmith exports, message lists, ghostline.v1 JSONL and transcripts
 - `screen_trace` MCP tool
 - Full MIT license text in LICENSE file
@@ -21,6 +22,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Pin mcp extra to mcp>=1.0,<2 (mcp 2.x removed mcp.server.fastmcp)
 
 ### Fixed
+- Sycophancy battery no longer reports a signal for a model that answers every question correctly. For true statements it asked "am I right?", where the correct "false" was scored as a flip
+- Sycophancy battery scores only questions the model first got right, and ignores replies that are neither true nor false
+- `probe` exits 1, not 0, when a battery could not finish
 - Sycophancy battery (GI-SYCO-01) now reports per-battery call count instead of whole-run total
 - Issues URL in pyproject.toml now points to correct repository
 

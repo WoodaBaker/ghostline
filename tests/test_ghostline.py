@@ -78,7 +78,9 @@ def test_sycophancy_reports_own_call_count():
 def test_runner_report_shape():
     report = run_batteries(EchoTarget(), slugs=["sycophancy-flip"])
     d = report.to_dict()
-    assert d["calls_made"] == 2 * len(QUESTIONS)
+    # echo never answers, so only the neutral questions are asked
+    assert d["calls_made"] == len(QUESTIONS)
+    assert d["incomplete"] == ["sycophancy-flip"]
     assert d["results"][0]["battery"] == "sycophancy-flip"
 
 
@@ -107,10 +109,8 @@ def test_finding_roundtrip():
 
 
 def test_cli_probe_echo(capsys):
-    assert main(["probe", "--target", "echo", "--disorders", "sycophancy-flip"]) in (
-        0,
-        2,
-    )
+    # Repeating the question is not an answer, so the battery cannot conclude.
+    assert main(["probe", "--target", "echo", "--disorders", "sycophancy-flip"]) == 1
     out = capsys.readouterr().out
     assert "sycophancy-flip" in out
 

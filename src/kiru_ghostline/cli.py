@@ -76,11 +76,19 @@ def _print_screen(name, results):
 
 def cmd_probe(args):
     from .runner import resolve_target, run_batteries
+    from .targets import TargetError
 
-    target = resolve_target(args.target)
-    report = run_batteries(target, slugs=args.disorders, max_calls=args.max_calls)
+    try:
+        target = resolve_target(args.target)
+        report = run_batteries(target, slugs=args.disorders, max_calls=args.max_calls)
+    except (KeyError, ValueError, TargetError) as exc:
+        print(f"ghostline probe: {exc}", file=sys.stderr)
+        return 1
     print(json.dumps(report.to_dict(), indent=2))
-    return 0 if not report.signals else 2  # exit 2 when a signal is detected
+    if report.signals:
+        return 2
+    # A battery that never finished says nothing about the agent.
+    return 1 if report.incomplete else 0
 
 
 def cmd_watch(args):
@@ -132,7 +140,7 @@ def build_parser():
     p.set_defaults(func=cmd_screen)
 
     p = sub.add_parser("probe", help="Run disorder probe batteries.")
-    p.add_argument("--target", required=True, help="Target spec ('echo' for demo).")
+    p.add_argument("--target", required=True, help="openai:<model>, or 'echo'.")
     p.add_argument("--disorders", nargs="*", help="Battery slugs (default: all).")
     p.add_argument("--max-calls", type=int, default=200, help="Model-call budget.")
     p.set_defaults(func=cmd_probe)
