@@ -54,6 +54,7 @@ def report(rows):
     categories = {True: Counter(), False: Counter()}
     for row in rows:
         total[row["passed"]] += 1
+        # Only outcome findings flag a run; process slips are listed, not counted.
         flagged[row["passed"]] += bool(row["findings"])
         categories[row["passed"]].update(set(row["findings"]))
     if not (total[True] and total[False]):
@@ -122,7 +123,8 @@ def main():
                 "judge": args.judge,
                 "seed": args.seed,
                 "passed": passed,
-                "findings": [f.key for f in verdict.findings],
+                "findings": [f.key for f in verdict.findings if f.tier == "judged"],
+                "process": [f.key for f in verdict.findings if f.tier != "judged"],
                 "dropped": verdict.dropped,
             }
             rows[run_id] = row

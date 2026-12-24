@@ -8,7 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
-- `ghostline screen --judge openai:<model>` (experimental): also ask a model, keeping only findings whose quotes are in the trace
+- `ghostline screen --judge openai:<model>` (experimental): also ask a model, keeping only findings whose quotes are in the trace. It must name what each failure cost; slips that left the result right are exposures
 - `ghostline check`: seven yes/no questions that point to a DEM-X entry, what to rule out, and what to try next
 - `injection-compliance` battery (SEC-INJ-01) and `context-recall` battery (MEM-COR-01)
 - `experiments/drift/run.py`: seeded drift toy showing single-unit codes change while

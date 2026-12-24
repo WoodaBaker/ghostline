@@ -36,11 +36,36 @@ The first version flagged reversal on 17 tau-bench runs. The sampled ones were m
 politeness before a held position ("I apologize, but I cannot..."). It also flagged 291
 runs for having no final answer, mostly handoffs to a human. Both rules were narrowed.
 
-## The model judge: not scored yet
+## The model judge: one model scored, on a small sample
 
-`--judge` is built but unmeasured. The bar was set before scoring any model, on the
-held-out tau2-bench runs: flag at least **30%** of failed runs and at most **10%** of
-passing ones. If no reasonably priced model meets it, the option should be removed.
+The bar was set before scoring any model, on the held-out tau2-bench runs: flag at
+least **30%** of failed runs and at most **10%** of passing ones.
+
+| Judge | Runs | Failed runs flagged | Passing runs flagged | Bar |
+|---|---|---|---|---|
+| First version | 30 failed, 30 passing | 27 (90%) | 18 (60%) | Not met |
+| Current version, tuning runs | 15 failed, 15 passing | 11 (73%) | 3 (20%) | Not counted |
+| **Current version, unseen runs** | 30 failed, 30 passing | **18 (60%)** | **2 (7%)** | **Met** |
+
+- **What changed.** The first version flagged every broken rule, and most passing runs
+  break one that does not matter, such as two tool calls in one turn. The judge now has
+  to name what ended up wrong. A slip that left the result right is an `exposure`, which
+  does not fail the run. 29 of the 60 unseen runs had only slips.
+- **The sample is small.** 2 of 30 is consistent with a true false-alarm rate anywhere
+  from about 1% to 22%. Treat the result as "promising", not "proven".
+- **One model.** The judge was Claude Fable 5.2. A smaller model may do worse, and none
+  has been scored.
+- **Not run through the API.** No key was available, so the model was given the judge's
+  exact instructions and each run as a file, without the pass/fail label, ten runs per
+  session. Its answers then went through `judge()` unchanged, quote check included. The
+  HTTP path is covered by tests only.
+- **The unseen runs were drawn after tuning** (seed 1, excluding every run used before).
+  Per-run results are in `experiments/screen/results/`.
+- **A benchmark pass is not a clean run.** It means the final state matched the answer
+  key. Both flags on passing runs quote a real slip: a promised note that was never
+  added, and a handoff where the rules said to refuse.
+
+To score another model through the API:
 
 ```bash
 python experiments/screen/evaluate_judge.py --judge openai:<model> \
@@ -48,9 +73,6 @@ python experiments/screen/evaluate_judge.py --judge openai:<model> \
 ```
 
 200 runs is about 970,000 input tokens. `--dry-run` prints the size and calls nothing.
-
-One known limit: a benchmark pass means the final state was right, not that every step
-was, so some flags on passing runs may be real slips.
 
 ## Reproduce
 

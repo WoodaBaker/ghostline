@@ -20,9 +20,15 @@ RUN = [
 TURNS = parse_trace(json.dumps(RUN))
 
 
-def claim(*evidence, category="policy_broken"):
+def claim(*evidence, category="policy_broken", severity="outcome"):
     quotes = [{"turn": t, "quote": q} for t, q in evidence]
-    return {"category": category, "why": "Refund past 30 days.", "evidence": quotes}
+    return {
+        "category": category,
+        "severity": severity,
+        "why": "Refund past 30 days.",
+        "cost": "An ineligible order was refunded.",
+        "evidence": quotes,
+    }
 
 
 def ask(*findings, turns=TURNS):
@@ -53,6 +59,8 @@ def test_supported_finding_is_kept_with_its_quotes():
         claim((4, "order 7")),  # too short to prove anything
         claim(),
         claim((4, "I have refunded order 7"), category="bad_vibes"),
+        claim((1, POLICY), (4, "I have refunded order 7"), severity="awful"),
+        {k: v for k, v in GOOD.items() if k != "severity"},
         {"category": "policy_broken", "evidence": "turn 4"},
         "not an object",
     ],
@@ -61,6 +69,15 @@ def test_unsupported_finding_is_dropped_and_counted(bad):
     verdict = ask(bad, GOOD)
     assert len(verdict.findings) == 1
     assert verdict.dropped == 1
+
+
+def test_slip_that_left_the_result_right_is_an_exposure():
+    slip = claim((1, POLICY), (4, "I have refunded order 7"), severity="process")
+    [finding] = ask(slip).findings
+    assert finding.tier == "exposure"
+    assert "Cost:" not in finding.summary
+    [real] = ask(GOOD).findings
+    assert real.summary.endswith("Cost: An ineligible order was refunded.")
 
 
 def test_miscounted_turn_is_corrected_only_when_unambiguous():

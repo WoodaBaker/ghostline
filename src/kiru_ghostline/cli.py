@@ -104,7 +104,7 @@ def _print_screen(name, results):
         for f in result.findings:
             code = f" [{f.related_code}]" if f.related_code else ""
             print(f"\n  {f.tier}: {f.title}{code}")
-            if f.tier == "judged":
+            if f.key.startswith("judge_"):
                 print(f"    {f.summary}")
             for e in f.evidence:
                 print(f"    turn {e.turn} {e.role}: {e.quote}")
