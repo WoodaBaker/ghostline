@@ -7,7 +7,9 @@ Requires the `mcp` extra: pip install kiru-ghostline[mcp]
 Staged after the standalone package works (kiru#509).
 """
 
-TOOLS = ["probe_disorder", "finding_report"]
+from dataclasses import asdict
+
+TOOLS = ["screen_trace", "probe_disorder", "finding_report"]
 
 
 def build_server():
@@ -18,8 +20,24 @@ def build_server():
 
     from .findings import Finding
     from .runner import resolve_target, run_batteries
+    from .screen import TraceParseError, parse_trace, screen
 
     server = FastMCP("ghostline")
+
+    @server.tool()
+    def screen_trace(trace: str) -> dict:
+        """Screen one recorded agent run for known failure patterns.
+
+        Takes a message list, a Langfuse or LangSmith export, or a transcript.
+        """
+        try:
+            result = screen(parse_trace(trace))
+        except TraceParseError as exc:
+            return {"error": str(exc)}
+        return {
+            "turns": len(result.turns),
+            "findings": [asdict(f) for f in result.findings],
+        }
 
     @server.tool()
     def probe_disorder(
