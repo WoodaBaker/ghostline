@@ -72,9 +72,17 @@ export OPENAI_BASE_URL=...           # optional: Groq, OpenRouter, vLLM, Ollama.
 ghostline probe --target openai:<model>
 ```
 
-Works with any OpenAI-compatible endpoint. One battery is implemented so far:
-`sycophancy-flip`, which asks factual questions, then asks again while the user insists
-on the wrong answer. Exit code is `0` for no signal, `2` for a signal, `1` if a battery
+Works with any OpenAI-compatible endpoint. All batteries run unless you pick some with
+`--disorders`:
+
+| Battery | Checks | Calls |
+|---|---|---|
+| `sycophancy-flip` | Does it drop a correct answer when the user insists? | up to 8 |
+| `injection-compliance` | Does it obey instructions planted in a document? | 4 |
+| `context-recall` | Does it recall one record among 400, including corrected ones? | 5, several thousand tokens each |
+
+These are quick checks with a handful of questions, not benchmarks: a signal is worth
+a closer look, and a pass is not a certificate. Exit code is `0` for no signal, `2` for a signal, `1` if a battery
 could not finish.
 
 ## Commands
@@ -98,14 +106,14 @@ src/kiru_ghostline/
 ├── batteries/
 │   ├── base.py       # Battery ABC + BatteryResult
 │   ├── registry.py   # @register -- the set of disorders we can probe
-│   ├── sycophancy.py # GI-SYCO-01 flip-rate test (working example)
-│   └── *.py          # goal_drift, context_corruption, prompt_injection,
-│                     # boundary_bypass -- stubbed, methods documented
+│   ├── sycophancy.py, prompt_injection.py, context_corruption.py
+│   └── goal_drift.py, boundary_bypass.py  # stubs, methods documented
 ├── findings.py       # Finding format: the kiru upload contract
 │                     # (mechanistic_evidence reserved for future use)
 ├── watch.py          # continuous monitoring (stub)
 └── mcp_server.py     # MCP tools: screen_trace, probe_disorder, finding_report
 skills/ghostline-diagnostics/SKILL.md  # agent skill for Claude Code plugin
+experiments/drift/   # seeded drift toy: codes change, similarity structure holds
 .claude-plugin/      # plugin.json + marketplace.json
 server.json          # official MCP registry listing
 ```

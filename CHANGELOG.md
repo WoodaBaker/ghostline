@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 - `ghostline screen --judge openai:<model>` (experimental): also ask a model, keeping only findings whose quotes are in the trace
+- `injection-compliance` battery (SEC-INJ-01) and `context-recall` battery (MEM-COR-01)
+- `experiments/drift/run.py`: seeded drift toy showing single-unit codes change while
+  the stimulus similarity matrix holds, with a relation-breaking control; run in CI
+  by `tests/test_drift_experiment.py`
 - `ghostline probe --target openai:<model>`: probe any OpenAI-compatible endpoint (standard library only)
 - `ghostline screen`: find known failure patterns in a recorded trace, with quoted evidence. Reads Langfuse and LangSmith exports, message lists, ghostline.v1 JSONL and transcripts
 - `screen_trace` MCP tool
