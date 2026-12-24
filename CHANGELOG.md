@@ -27,6 +27,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Pin mcp extra to mcp>=1.0,<2 (mcp 2.x removed mcp.server.fastmcp)
 
 ### Fixed
+- `watch` and `diff` say they are not built yet instead of crashing or citing a private issue
 - Command-line usage errors exit 1. They exited 2, which means "found a problem"
 - Sycophancy battery no longer reports a signal for a model that answers every question correctly. For true statements it asked "am I right?", where the correct "false" was scored as a flip
 - Sycophancy battery scores only questions the model first got right, and ignores replies that are neither true nor false
