@@ -52,6 +52,17 @@ raised a signature or signal on 2.0% of the failed runs and
 Treat a finding as a lead and silence as no information. Numbers and method:
 [docs/screen-evaluation.md](docs/screen-evaluation.md).
 
+## No trace? Answer seven questions
+
+```console
+$ ghostline check
+1/7  Did it act on instructions found in something it was reading, such as a web page, file, email or tool result?
+     y/n:
+```
+
+It names the matching DEM-X entry, the look-alike to rule out first, and what to try
+next. In a script: `ghostline check --yes injected,caved --format json`.
+
 ## Probing a model
 
 ```bash
@@ -76,6 +87,7 @@ could not finish.
 ## Commands
 
 - `ghostline screen <file>` -- find known failure patterns in a recorded trace
+- `ghostline check` -- find the likely disorder by answering yes/no questions
 - `ghostline probe --target openai:<model>` -- run disorder probe batteries (exit 2 on signal)
 - `ghostline watch --target <stream>` -- continuous drift monitoring (stub)
 - `ghostline report --behavior ... [--upload]` -- document a finding (upload opt-in)
@@ -87,6 +99,7 @@ could not finish.
 src/kiru_ghostline/
 ├── cli.py            # screen / probe / watch / report / diff
 ├── screen.py         # trace detectors: text in, findings with quotes out
+├── check.py          # seven yes/no questions, for when there is no trace
 ├── exports.py        # Langfuse / LangSmith / ghostline.v1 -> messages
 ├── runner.py         # battery selection, shared budget, RunReport
 ├── targets/          # Target interface + Budget; scripted targets for tests

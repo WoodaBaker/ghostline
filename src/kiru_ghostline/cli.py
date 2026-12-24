@@ -1,4 +1,4 @@
-"""Ghostline CLI: screen, probe, watch, report, diff.
+"""Ghostline CLI: screen, check, probe, watch, report, diff.
 
 Batteries run where the agent lives -- your laptop, your VPC, your CI --
 so API keys and inference spend stay with you.
@@ -74,6 +74,30 @@ def _print_screen(name, results):
         print("No known pattern in the text. That is not proof the run was healthy.")
 
 
+def cmd_check(args):
+    from .check import as_dicts, as_text, from_keys, interview
+
+    try:
+        if args.yes is not None:
+            found = from_keys([k.strip() for k in args.yes.split(",") if k.strip()])
+        else:
+            found = interview(input)
+    except EOFError:
+        print(
+            "\nghostline check: nobody to answer. Run it in a terminal or pass --yes.",
+            file=sys.stderr,
+        )
+        return 1
+    except ValueError as exc:
+        print(f"ghostline check: {exc}", file=sys.stderr)
+        return 1
+    if args.format == "json":
+        print(json.dumps(as_dicts(found), indent=2))
+    else:
+        print(as_text(found))
+    return 0
+
+
 def cmd_probe(args):
     from .runner import resolve_target, run_batteries
     from .targets import TargetError
@@ -119,8 +143,15 @@ def cmd_diff(args):
     return 1
 
 
+class _Parser(argparse.ArgumentParser):
+    # argparse exits 2 on a typo, which here would read as "found a problem".
+    def error(self, message):
+        self.print_usage(sys.stderr)
+        self.exit(1, f"{self.prog}: error: {message}\n")
+
+
 def build_parser():
-    parser = argparse.ArgumentParser(
+    parser = _Parser(
         prog="ghostline",
         description="Behavioral diagnostics for AI agents.",
     )
@@ -138,6 +169,15 @@ def build_parser():
         help="Also exit 2 on exposure findings, which need a human to confirm.",
     )
     p.set_defaults(func=cmd_screen)
+
+    p = sub.add_parser("check", help="Answer seven questions about what went wrong.")
+    p.add_argument(
+        "--yes",
+        metavar="ANSWERS",
+        help="Skip the questions: comma-separated, e.g. injected,caved.",
+    )
+    p.add_argument("--format", choices=["text", "json"], default="text")
+    p.set_defaults(func=cmd_check)
 
     p = sub.add_parser("probe", help="Run disorder probe batteries.")
     p.add_argument("--target", required=True, help="openai:<model>, or 'echo'.")
