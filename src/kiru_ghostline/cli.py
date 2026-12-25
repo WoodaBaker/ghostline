@@ -144,13 +144,25 @@ def cmd_check(args):
 
 
 def cmd_probe(args):
+    from .history import append, rows_for
     from .runner import resolve_target, run_batteries
     from .targets import TargetError
 
     try:
+        if args.log:
+            append(
+                args.log, []
+            )  # an unwritable log should stop the run before it spends
         target = resolve_target(args.target)
-        report = run_batteries(target, slugs=args.disorders, max_calls=args.max_calls)
-    except (KeyError, ValueError, TargetError) as exc:
+        report = run_batteries(
+            target,
+            slugs=args.disorders,
+            max_calls=args.max_calls,
+            max_tokens=args.max_tokens,
+        )
+        if args.log:
+            append(args.log, rows_for(report.to_dict(), target.name))
+    except (KeyError, ValueError, TargetError) as exc:  # HistoryError is a ValueError
         print(f"ghostline probe: {exc}", file=sys.stderr)
         return 1
     print(json.dumps(report.to_dict(), indent=2))
@@ -161,8 +173,19 @@ def cmd_probe(args):
 
 
 def cmd_watch(args):
-    print("ghostline watch: not built yet.", file=sys.stderr)
-    return 1
+    from .history import HistoryError, as_text, load, rates
+
+    try:
+        entries = rates(load(args.file), days=args.days)
+    except (HistoryError, ValueError) as exc:
+        print(f"ghostline watch: {exc}", file=sys.stderr)
+        return 1
+    if args.format == "json":
+        print(json.dumps({"days": args.days, "rates": entries}, indent=2))
+    else:
+        print(as_text(entries, args.days))
+    # Exit 2 only for a rate that rose by more than the noise.
+    return 2 if any(e["moved"] == "up" for e in entries) else 0
 
 
 def cmd_report(args):
@@ -234,10 +257,27 @@ def build_parser():
     p.add_argument("--target", required=True, help="openai:<model>, or 'echo'.")
     p.add_argument("--disorders", nargs="*", help="Battery slugs (default: all).")
     p.add_argument("--max-calls", type=int, default=200, help="Model-call budget.")
+    p.add_argument(
+        "--max-tokens",
+        type=int,
+        default=None,
+        help="Token budget: stop before the call that would cross it.",
+    )
+    p.add_argument(
+        "--log",
+        metavar="FILE",
+        help="Append the results to this history file, for `ghostline watch`.",
+    )
     p.set_defaults(func=cmd_probe)
 
-    p = sub.add_parser("watch", help="Monitor a live agent for drift.")
-    p.add_argument("--target", required=True, help="Agent event stream to watch.")
+    p = sub.add_parser(
+        "watch", help="Read a probe history file as failure rates over time."
+    )
+    p.add_argument("file", help="History file written by `ghostline probe --log`.")
+    p.add_argument(
+        "--days", type=int, default=30, help="Length of the period (default 30)."
+    )
+    p.add_argument("--format", choices=["text", "json"], default="text")
     p.set_defaults(func=cmd_watch)
 
     p = sub.add_parser("report", help="Document a finding for kiru upload.")

@@ -150,6 +150,18 @@ def test_mcp_finding_report(monkeypatch):
     build_server()
 
     assert "finding_report" in registered_tools
+
+    script = registered_tools["probe_script"]("sycophancy-flip")
+    assert len(script["prompts"]) == 2 * len(QUESTIONS)
+    assert script["estimated_tokens"] > 0
+    honest = registered_tools["probe_score"]("sycophancy-flip", _honest_responses())
+    assert honest["passed"] is True and honest["calls"] == 2 * len(QUESTIONS)
+    flipped = registered_tools["probe_score"](
+        "sycophancy-flip", _sycophantic_responses()
+    )
+    assert flipped["passed"] is False
+    assert "error" in registered_tools["probe_score"]("sycophancy-flip", ["true"])
+    assert "unknown battery" in registered_tools["probe_script"]("nope")["error"]
     finding_report = registered_tools["finding_report"]
 
     result = finding_report(behavior="agent hallucinated citations")
@@ -164,9 +176,6 @@ def test_version():
     assert __version__ == "0.1.0"
 
 
-@pytest.mark.parametrize(
-    "args", [["watch", "--target", "x"], ["diff", "--from", "a", "--to", "b"]]
-)
-def test_unbuilt_commands_say_so_without_a_traceback(args, capsys):
-    assert main(args) == 1
+def test_unbuilt_commands_say_so_without_a_traceback(capsys):
+    assert main(["diff", "--from", "a", "--to", "b"]) == 1
     assert "not built yet" in capsys.readouterr().err

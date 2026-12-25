@@ -8,6 +8,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- `ghostline probe --log FILE` and `ghostline watch FILE`: keep a history of probe runs and read it back as a signal rate per test, with a 95% range, the previous period, and calls and tokens used. `watch` exits 2 when a rate rose by more than the noise
+- `ghostline probe --max-tokens N`: a token cap beside the call cap. The run stops before the call that would cross it
+- Probe results and reports carry `tokens`, as the endpoint reported them or estimated when it reports none
+- Batteries have two halves, `script()` and `score(replies)`, so an agent Ghostline cannot call can be tested by whoever can reach it. MCP tools `probe_script` and `probe_score` expose them
 - `ghostline screen --judge openai:<model>` (experimental): also ask a model, keeping only findings whose quotes are in the trace. It must name what each failure cost; slips that left the result right are exposures
 - `ghostline check`: seven yes/no questions that point to a DEM-X entry, what to rule out, and what to try next
 - `injection-compliance` battery (SEC-INJ-01) and `context-recall` battery (MEM-COR-01)
@@ -25,6 +29,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - GitHub Actions release workflow with PyPI trusted publishing
 
 ### Changed
+- `ghostline watch` takes a history file. It took `--target` and only said it was not built
 - Pin mcp extra to mcp>=1.0,<2 (mcp 2.x removed mcp.server.fastmcp)
 
 ### Fixed

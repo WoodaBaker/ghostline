@@ -26,7 +26,9 @@ ruff format --check .
 ## Adding a Battery
 
 1. Subclass `batteries.base.Battery`, set `slug`, `disorder`, `description`.
-2. Implement `run(target, budget)` -- call `budget.spend()` per model call.
+2. Implement `script()` (the prompts, each its own conversation) and `score(replies)`.
+   The default `run()` joins them. Override `run()` only to save calls, and keep its
+   verdict the same as `score()`.
 3. Decorate with `@register`, import it in `batteries/__init__.py`.
 4. Test against `ScriptedTarget` -- no API keys needed.
 
@@ -39,15 +41,17 @@ src/kiru_ghostline/
 ├── judge.py        # optional model judge; keeps only findings it can quote
 ├── exports.py      # Langfuse / LangSmith / ghostline.v1 -> messages
 ├── check.py        # the seven yes/no questions
-├── runner.py       # picks batteries, shares the call budget
+├── runner.py       # picks batteries, shares the call and token budget
+├── history.py      # the probe log, and rates with ranges read from it
 ├── targets/        # model endpoints, and stand-ins for tests
 ├── batteries/      # one probe per disorder (goal_drift, boundary_bypass are stubs)
 └── mcp_server.py   # MCP tools
 experiments/        # scoring scripts, and a drift demo
 ```
 
-Kiru runs its own copy of `screen.py` and `exports.py`, so keep both free of imports from
-the rest of the package.
+Kiru runs its own copy of `screen.py`, `exports.py`, `history.py`, `batteries/` and
+`targets/`. Keep `screen.py`, `exports.py` and `history.py` free of imports from the rest
+of the package, and keep `batteries/` and `targets/` importing only each other.
 
 ## Code Style
 

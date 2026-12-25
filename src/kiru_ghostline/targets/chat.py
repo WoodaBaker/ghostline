@@ -16,7 +16,7 @@ import urllib.error
 import urllib.request
 from urllib.parse import urlsplit
 
-from .base import Budget, Target
+from .base import Budget, Target, estimate_tokens
 
 DEFAULT_BASE_URL = "https://api.openai.com/v1"
 RETRY_STATUS = {408, 409, 429, 500, 502, 503, 504}
@@ -65,10 +65,19 @@ class ChatTarget(Target):
         # No temperature: several current models reject anything but the default.
         body = json.dumps({"model": self.model, "messages": messages}).encode()
 
+        upcoming = estimate_tokens(prompt) + estimate_tokens(system)
         for attempt in range(1, MAX_ATTEMPTS + 1):
+            budget.check_tokens(upcoming)  # before the call is counted or sent
             budget.spend()  # a retry can be billed too
             try:
-                return self._send(body)
+                before = sum(self.tokens.values())
+                text = self._send(body)
+                reported = sum(self.tokens.values()) - before
+                if reported:
+                    budget.add_tokens(reported)
+                else:  # the endpoint sent no usage; a guess still keeps the cap working
+                    budget.add_tokens(upcoming + estimate_tokens(text), estimated=True)
+                return text
             except _Retry as exc:
                 if attempt == MAX_ATTEMPTS:
                     raise TargetError(f"{exc} (gave up after {attempt} tries)") from exc
