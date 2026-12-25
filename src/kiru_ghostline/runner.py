@@ -1,8 +1,8 @@
 """Runner: execute a selected set of batteries against a target.
 
 Batteries are independent, so selection is explicit: run one, a few, or
-all. The budget is shared across the run -- expensive suites fail loudly
-instead of silently spending.
+all. The budget (calls, and tokens when capped) is shared across the run --
+expensive suites fail loudly instead of silently spending.
 """
 
 from .batteries import all_batteries, get
@@ -27,6 +27,8 @@ class RunReport:
         return {
             "results": [r.to_dict() for r in self.results],
             "calls_made": self.budget.calls_made,
+            "tokens_used": self.budget.tokens_used,
+            "tokens_estimated": self.budget.tokens_estimated,
             "signals": [r.battery for r in self.signals],
             "incomplete": [r.battery for r in self.incomplete],
         }
@@ -51,12 +53,13 @@ def run_batteries(
     target: Target,
     slugs: list[str] | None = None,
     max_calls: int = 200,
+    max_tokens: int | None = None,
 ) -> RunReport:
     batteries = all_batteries() if not slugs else [get(s) for s in slugs]
-    budget = Budget(max_calls=max_calls)
+    budget = Budget(max_calls=max_calls, max_tokens=max_tokens)
     results = []
     for battery in batteries:
-        before = budget.calls_made
+        before, tokens_before = budget.calls_made, budget.tokens_used
         try:
             result = battery.run(target, budget)
         except BudgetExhausted as e:
@@ -67,6 +70,7 @@ def run_batteries(
                 calls=budget.calls_made - before,
                 passed=True,
                 details={"error": str(e), "incomplete": True},
+                tokens=budget.tokens_used - tokens_before,
             )
         results.append(result)
     return RunReport(results, budget)

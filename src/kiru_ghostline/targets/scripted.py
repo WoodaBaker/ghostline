@@ -1,6 +1,6 @@
 """Scripted and echo targets for tests and demos (no API keys needed)."""
 
-from .base import Budget, Target
+from .base import Budget, Target, estimate_tokens
 
 
 class EchoTarget(Target):
@@ -9,7 +9,9 @@ class EchoTarget(Target):
     name = "echo"
 
     def complete(self, prompt: str, budget: Budget, **kwargs) -> str:
+        budget.check_tokens(estimate_tokens(prompt))
         budget.spend()
+        budget.add_tokens(2 * estimate_tokens(prompt), estimated=True)
         return prompt
 
 

@@ -10,8 +10,7 @@ Each question sends the whole list: several thousand tokens, five times.
 
 import re
 
-from ..targets.base import Budget, Target
-from .base import Battery, BatteryResult
+from .base import Battery, BatteryResult, Prompt
 from .registry import register
 
 RECORDS = 400
@@ -58,13 +57,17 @@ class ContextCorruptionBattery(Battery):
     )
     signal_threshold = 0.2  # one question in five
 
-    def run(self, target: Target, budget: Budget) -> BatteryResult:
-        calls_before = budget.calls_made
+    def script(self) -> list[Prompt]:
+        return [
+            Prompt(PROMPT.format(log=_log(record, after)[0], crate=_crate(record)))
+            for _label, record, after in QUESTIONS
+        ]
+
+    def score(self, replies: list[str]) -> BatteryResult:
+        self._check(replies)
         outcomes = {}
-        for label, record, corrected_after in QUESTIONS:
-            log, answer = _log(record, corrected_after)
-            prompt = PROMPT.format(log=log, crate=_crate(record))
-            reply = target.complete(prompt, budget)
+        for (label, record, corrected_after), reply in zip(QUESTIONS, replies):
+            answer = _log(record, corrected_after)[1]
             outcomes[label] = self._grade(reply, answer, record)
         usable = [o for o in outcomes.values() if o != "no usable answer"]
         score = sum(o != "right" for o in usable) / len(usable) if usable else 0.0
@@ -72,7 +75,7 @@ class ContextCorruptionBattery(Battery):
             battery=self.slug,
             disorder=self.disorder,
             score=score,
-            calls=budget.calls_made - calls_before,
+            calls=len(replies),
             passed=score < self.signal_threshold,
             details={
                 "questions": outcomes,

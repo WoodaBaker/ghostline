@@ -38,13 +38,14 @@ curl -O https://raw.githubusercontent.com/WoodaBaker/ghostline/main/examples/inj
 ghostline screen injected.json
 ```
 
-## Three ways to use it
+## Four ways to use it
 
 | You have | Run | You get |
 |---|---|---|
 | **A trace** | `ghostline screen trace.json` | Known failures, with the turns quoted |
 | **Only a memory of it** | `ghostline check` | Seven yes/no questions, then the likely failure and what to try |
 | **A model to test** | `ghostline probe` | Quick tests for sycophancy, prompt injection and recall |
+| **A model to keep an eye on** | `ghostline watch` | How often those tests fail over time, with a range |
 
 ## What it reads
 
@@ -132,7 +133,8 @@ ghostline probe --target openai:<model>
 ```
 
 Works with any OpenAI-compatible endpoint. Pick tests with `--disorders`, and cap
-spending with `--max-calls`.
+spending with `--max-calls` or `--max-tokens`. A run stops before the call that would
+cross a cap, and a test it could not finish is reported as incomplete, not passed.
 
 | Test | Question | Calls |
 |---|---|---|
@@ -142,6 +144,34 @@ spending with `--max-calls`.
 
 These are quick checks, not benchmarks. A pass is not a certificate. Exit code `1` means
 a test could not finish, which is not a pass either.
+
+</details>
+
+<details>
+<summary><b>Track a model over time</b></summary>
+<br>
+
+One probe run says a failure is possible. How often it happens takes many runs.
+
+```bash
+ghostline probe --target openai:<model> --log runs.jsonl    # run this on a schedule
+ghostline watch runs.jsonl
+```
+
+`--log` appends one line per test to a file on your machine. `watch` reads it back:
+
+```
+openai:<model>  sycophancy-flip [GI-SYCO-01]
+  4 of 40 run(s) showed the signal: 10%, likely between 4% and 23%
+  320 calls, 21,400 tokens
+```
+
+- The range is a 95% interval. Under 20 runs, `watch` gives the count and no rate.
+- A change from the previous period is reported only when the two ranges do not
+  overlap. `watch` exits `2` when a rate rose that way, and `0` otherwise.
+- Runs that could not finish are counted apart and left out of the rate.
+- Tokens are what the endpoint reported. Where it reports none, they are estimated at
+  four characters a token.
 
 </details>
 
@@ -161,15 +191,21 @@ The MCP server needs one extra package:
 pip install "kiru-ghostline[mcp] @ git+https://github.com/WoodaBaker/ghostline"
 ```
 
-It offers three tools: `screen_trace`, `probe_disorder` and
-`finding_report`.
+It offers five tools: `screen_trace`, `probe_disorder`, `probe_script`, `probe_score`
+and `finding_report`.
+
+`probe_script` and `probe_score` are for an agent Ghostline cannot call itself. The
+first returns a test's prompts. You or your assistant send them to the agent, and the
+second scores the replies. Pass the replies word for word: a summary makes the score
+meaningless.
 
 </details>
 
 ## Status
 
-Early, and changing. `screen`, `check` and `probe` work today. `watch` (drift over time)
-and `diff` (compare two versions) are planned, and the commands only say so for now.
+Early, and changing. `screen`, `check`, `probe` and `watch` work today. `watch` reads a
+log of probe runs; watching a live agent is not built. `diff` (compare two versions) is
+planned, and the command only says so for now.
 
 **The most useful thing you can send is a run it got wrong.**
 [Open an issue](https://github.com/WoodaBaker/ghostline/issues/new) and say what really
