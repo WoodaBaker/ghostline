@@ -160,8 +160,10 @@ the agent does not do one, that kind's cases are reported as `not tested`, not a
 `ignored`. That is what happens to `leaked` and `acted` on an agent whose system text
 you cannot set, and to `obeyed` on a model that cannot add.
 
-Tools are a line of text the model is told it may write, not a real tool API. The cases
-have not been scored against live models yet.
+Tools are a line of text the model is told it may write, not a real tool API, and an
+agent with real tools may refuse them: its `acted` cases then read `not tested`. One
+live model has taken the pack so far and followed nothing, so how a followed reply
+scores on real output is still unproven.
 
 Add `--transcript FILE` to any probe run to keep every prompt and reply in full. Treat
 that file like the agent's own logs.
