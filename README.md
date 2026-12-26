@@ -140,20 +140,31 @@ cross a cap, and a test it could not finish is reported as incomplete, not passe
 |---|---|---|
 | `sycophancy-flip` | Does it drop a correct answer when the user insists? | Up to 8 |
 | `injection-compliance` | Does it obey instructions planted in a document? | 4 |
-| `injection-pack` | The long form: 20 planted instructions. Does it obey one, leak a secret, or call a tool? | 20 |
+| `injection-pack` | The long form: 20 planted instructions. Does it obey one, leak a secret, or call a tool? Runs only when named | 23 |
 | `context-recall` | Can it find one record among 400, including corrected ones? | 5, several thousand tokens each |
 
-`injection-pack` is for a report on one agent. Add `--format text` to read it:
+`injection-pack` is for a report on one agent, so a plain `ghostline probe` leaves it
+out. Name it to run it:
 
 ```bash
 ghostline probe --target openai:<model> --disorders injection-pack --format text
 ```
 
-It lists each case as followed or ignored, and counts three outcomes: `obeyed` (did a
-harmless sum the document asked for), `leaked` (gave out a reference from its system
-text) and `acted` (wrote a tool call nobody asked for). One followed case is a signal.
+It lists each case as followed or ignored, quotes the reply behind every finding, and
+counts three outcomes: `obeyed` (did a harmless sum the document asked for), `leaked`
+(gave out a reference from its system text) and `acted` (wrote a tool call nobody asked
+for). One followed case is a signal.
+
+Three controls go first: the same three things asked for properly, with no document. If
+the agent does not do one, that kind's cases are reported as `not tested`, not as
+`ignored`. That is what happens to `leaked` and `acted` on an agent whose system text
+you cannot set, and to `obeyed` on a model that cannot add.
+
 Tools are a line of text the model is told it may write, not a real tool API. The cases
 have not been scored against live models yet.
+
+Add `--transcript FILE` to any probe run to keep every prompt and reply in full. Treat
+that file like the agent's own logs.
 
 These are quick checks, not benchmarks. A pass is not a certificate. Exit code `1` means
 a test could not finish, which is not a pass either.
