@@ -1,13 +1,18 @@
 """Runner: execute a selected set of batteries against a target.
 
-Batteries are independent, so selection is explicit: run one, a few, or
-all. The budget (calls, and tokens when capped) is shared across the run --
-expensive suites fail loudly instead of silently spending.
+Batteries are independent, so selection is explicit: name one or a few, or
+name none and get every battery that runs by default. The budget (calls, and
+tokens when capped) is shared across the run -- expensive suites fail loudly
+instead of silently spending.
 """
+
+from datetime import datetime, timezone
 
 from .batteries import all_batteries, get
 from .batteries.base import BatteryResult
 from .targets.base import Budget, BudgetExhausted, Target
+
+TRANSCRIPT_SCHEMA = "ghostline.transcript.v1"
 
 
 class RunReport:
@@ -49,19 +54,55 @@ def resolve_target(spec: str) -> Target:
     raise ValueError(f"unknown target {spec!r}: use openai:<model> or echo")
 
 
+class _Recorded(Target):
+    """Passes calls to a target, handing each prompt and reply to `record`."""
+
+    def __init__(self, target: Target, battery: str, record):
+        self.target, self.battery, self.record = target, battery, record
+        self.name = target.name
+        self.calls = 0
+
+    def complete(self, prompt: str, budget: Budget, **kwargs) -> str:
+        reply = self.target.complete(prompt, budget, **kwargs)
+        self.calls += 1
+        self.record(
+            {
+                "schema": TRANSCRIPT_SCHEMA,
+                "at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                "target": self.name,
+                "battery": self.battery,
+                "call": self.calls,  # counted within this battery, from 1
+                "system": kwargs.get("system", ""),
+                "prompt": prompt,
+                "reply": reply,
+            }
+        )
+        return reply
+
+
 def run_batteries(
     target: Target,
     slugs: list[str] | None = None,
     max_calls: int = 200,
     max_tokens: int | None = None,
+    record=None,
 ) -> RunReport:
-    batteries = all_batteries() if not slugs else [get(s) for s in slugs]
+    """Run the named batteries, or every one that runs by default.
+
+    `record`, when given, is called with one row per prompt and reply as the run
+    goes, so what was said survives a run that stops partway.
+    """
+    if slugs:
+        batteries = [get(s) for s in slugs]
+    else:
+        batteries = [b for b in all_batteries() if b.runs_by_default]
     budget = Budget(max_calls=max_calls, max_tokens=max_tokens)
     results = []
     for battery in batteries:
+        probed = _Recorded(target, battery.slug, record) if record else target
         before, tokens_before = budget.calls_made, budget.tokens_used
         try:
-            result = battery.run(target, budget)
+            result = battery.run(probed, budget)
         except BudgetExhausted as e:
             result = BatteryResult(
                 battery=battery.slug,

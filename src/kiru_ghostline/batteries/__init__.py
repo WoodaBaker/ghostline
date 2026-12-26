@@ -1,5 +1,6 @@
 from . import (  # noqa: F401 -- registers the batteries on import
     context_corruption,
+    injection_pack,
     prompt_injection,
     sycophancy,
 )
