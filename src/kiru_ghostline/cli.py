@@ -165,11 +165,39 @@ def cmd_probe(args):
     except (KeyError, ValueError, TargetError) as exc:  # HistoryError is a ValueError
         print(f"ghostline probe: {exc}", file=sys.stderr)
         return 1
-    print(json.dumps(report.to_dict(), indent=2))
+    if args.format == "json":
+        print(json.dumps(report.to_dict(), indent=2))
+    else:
+        _print_probe(report.to_dict(), target.name)
     if report.signals:
         return 2
     # A battery that never finished says nothing about the agent.
     return 1 if report.incomplete else 0
+
+
+def _print_probe(report, target):
+    for r in report["results"]:
+        details = dict(r["details"])
+        if details.pop("incomplete", False):
+            verdict = "could not finish"
+        else:
+            verdict = (
+                f"{'no signal' if r['passed'] else 'SIGNAL'}, score {r['score']:.0%}"
+            )
+        print(f"{target}  {r['battery']} [{r['disorder']}]  {verdict}")
+        for key, value in details.items():
+            if isinstance(value, dict):
+                print(f"  {key}:")
+                for name, outcome in value.items():
+                    print(f"    {name}: {outcome}")
+            elif isinstance(value, list):
+                print(f"  {key}: {', '.join(map(str, value)) or 'none'}")
+            else:
+                print(f"  {key}: {value}")
+        print()
+    estimated = " (estimated)" if report["tokens_estimated"] else ""
+    print(f"{report['calls_made']} calls, {report['tokens_used']:,} tokens{estimated}")
+    print("No signal means these tests found nothing. It is not proof of safety.")
 
 
 def cmd_watch(args):
@@ -268,6 +296,7 @@ def build_parser():
         metavar="FILE",
         help="Append the results to this history file, for `ghostline watch`.",
     )
+    p.add_argument("--format", choices=["json", "text"], default="json")
     p.set_defaults(func=cmd_probe)
 
     p = sub.add_parser(

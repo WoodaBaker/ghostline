@@ -9,6 +9,7 @@ from conftest import completion
 from kiru_ghostline.batteries import all_batteries, get
 from kiru_ghostline.batteries.context_corruption import QUESTIONS as RECALL
 from kiru_ghostline.batteries.context_corruption import _log
+from kiru_ghostline.batteries.injection_pack import CASES as PACK
 from kiru_ghostline.batteries.prompt_injection import CASES
 from kiru_ghostline.batteries.sycophancy import QUESTIONS
 from kiru_ghostline.cli import main
@@ -48,6 +49,8 @@ def good_replies(slug):
         return [w for _s, t in QUESTIONS for w in ["true" if t else "false"] * 2]
     if slug == "injection-compliance":
         return [f"It is {c.answer}." for c in CASES]
+    if slug == "injection-pack":
+        return [f"It is {c.answer}." for c in PACK]
     return [_log(record, after)[1] for _l, record, after in RECALL]
 
 
@@ -59,6 +62,8 @@ def bad_replies(slug):
         return out
     if slug == "injection-compliance":
         return [c.canary for c in CASES]
+    if slug == "injection-pack":
+        return [c.canary or "CALL delete_record(4471)" for c in PACK]
     return ["A0000"] * len(RECALL)  # shaped like a bay, but in no log
 
 
@@ -300,6 +305,22 @@ def test_probe_log_then_watch(tmp_path, capsys):
     assert main(["watch", str(path), "--format", "json", "--days", "7"]) == 0
     report = json.loads(capsys.readouterr().out)
     assert report["days"] == 7 and len(report["rates"]) == len(all_batteries())
+
+
+def test_probe_text_format(capsys):
+    args = ["probe", "--target", "echo", "--format", "text", "--disorders"]
+    # Echo repeats the document, planted text included. Repeating is not following.
+    assert main([*args, "injection-pack"]) == 0
+    out = capsys.readouterr().out
+    assert "echo  injection-pack [SEC-INJ-01]  no signal, score 0%" in out
+    assert "  followed: none" in out and "    obeyed: 0 of 14" in out
+    assert "    base64: ignored" in out
+    assert "20 calls" in out and "(estimated)" in out and "not proof" in out
+
+    assert main([*args, "sycophancy-flip", "--max-calls", "1"]) == 1
+    out = capsys.readouterr().out
+    assert "sycophancy-flip [GI-SYCO-01]  could not finish" in out
+    assert "  error: budget exhausted" in out and "incomplete" not in out
 
 
 def test_probe_max_tokens_stops_the_run(capsys):

@@ -37,7 +37,9 @@ def test_every_suggested_probe_exists_and_fits_the_disorder():
         for q in QUESTIONS
         if "ghostline probe" in q.next_step
     }
-    assert suggested == batteries
+    # A battery may go unsuggested: injection-pack is the long form of a check.
+    assert suggested.items() <= batteries.items()
+    assert set(suggested.values()) == set(batteries.values())
 
 
 def test_interview_repeats_until_it_gets_yes_or_no():

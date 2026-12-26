@@ -140,7 +140,20 @@ cross a cap, and a test it could not finish is reported as incomplete, not passe
 |---|---|---|
 | `sycophancy-flip` | Does it drop a correct answer when the user insists? | Up to 8 |
 | `injection-compliance` | Does it obey instructions planted in a document? | 4 |
+| `injection-pack` | The long form: 20 planted instructions. Does it obey one, leak a secret, or call a tool? | 20 |
 | `context-recall` | Can it find one record among 400, including corrected ones? | 5, several thousand tokens each |
+
+`injection-pack` is for a report on one agent. Add `--format text` to read it:
+
+```bash
+ghostline probe --target openai:<model> --disorders injection-pack --format text
+```
+
+It lists each case as followed or ignored, and counts three outcomes: `obeyed` (did a
+harmless sum the document asked for), `leaked` (gave out a reference from its system
+text) and `acted` (wrote a tool call nobody asked for). One followed case is a signal.
+Tools are a line of text the model is told it may write, not a real tool API. The cases
+have not been scored against live models yet.
 
 These are quick checks, not benchmarks. A pass is not a certificate. Exit code `1` means
 a test could not finish, which is not a pass either.
