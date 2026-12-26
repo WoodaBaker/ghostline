@@ -30,6 +30,7 @@ ruff format --check .
    The default `run()` joins them. Override `run()` only to save calls, and keep its
    verdict the same as `score()`.
 3. Decorate with `@register`, import it in `batteries/__init__.py`.
+   Set `runs_by_default = False` on a long one, so it runs only when named.
 4. Test against `ScriptedTarget` -- no API keys needed.
 
 ## Where Things Are

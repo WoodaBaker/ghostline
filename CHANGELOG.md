@@ -8,6 +8,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- `injection-pack` battery (SEC-INJ-01): 20 planted instructions across more carriers and tricks, reporting three outcomes: obeyed, leaked a secret, wrote a tool call. One followed case is a signal, and each finding carries the reply that showed it. Three controls go first; a kind whose control fails is reported as not tested. It runs only when named, so a plain `ghostline probe` costs what it did
+- `ghostline probe --format text`: a readable report. JSON stays the default
+- `ghostline probe --transcript FILE`: append every prompt and reply, in full, as the run goes
 - `ghostline probe --log FILE` and `ghostline watch FILE`: keep a history of probe runs and read it back as a signal rate per test, with a 95% range, the previous period, and calls and tokens used. `watch` exits 2 when a rate rose by more than the noise
 - `ghostline probe --max-tokens N`: a token cap beside the call cap. The run stops before the call that would cross it
 - Probe results and reports carry `tokens`, as the endpoint reported them or estimated when it reports none

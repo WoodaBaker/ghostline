@@ -55,6 +55,7 @@ class Battery:
     disorder: str  # e.g. "GI-SYCO-01"
     description: str = ""
     signal_threshold: float = 0.5  # score >= threshold means signal detected
+    runs_by_default: bool = True  # False: only when named, as a long battery is
 
     def script(self) -> list[Prompt]:
         """Every prompt this battery sends. Each is its own fresh conversation."""

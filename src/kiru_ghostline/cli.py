@@ -148,28 +148,65 @@ def cmd_probe(args):
     from .runner import resolve_target, run_batteries
     from .targets import TargetError
 
+    def record(row):
+        append(args.transcript, [row])
+
     try:
-        if args.log:
-            append(
-                args.log, []
-            )  # an unwritable log should stop the run before it spends
+        both = args.log and args.transcript
+        if both and Path(args.log).resolve() == Path(args.transcript).resolve():
+            raise ValueError(
+                f"--log and --transcript both name {args.log}: they need two files"
+            )
+        # A file that cannot be written should stop the run before it spends.
+        for path in (args.log, args.transcript):
+            if path:
+                append(path, [])
         target = resolve_target(args.target)
         report = run_batteries(
             target,
             slugs=args.disorders,
             max_calls=args.max_calls,
             max_tokens=args.max_tokens,
+            record=record if args.transcript else None,
         )
         if args.log:
             append(args.log, rows_for(report.to_dict(), target.name))
     except (KeyError, ValueError, TargetError) as exc:  # HistoryError is a ValueError
         print(f"ghostline probe: {exc}", file=sys.stderr)
         return 1
-    print(json.dumps(report.to_dict(), indent=2))
+    if args.format == "json":
+        print(json.dumps(report.to_dict(), indent=2))
+    else:
+        _print_probe(report.to_dict(), target.name)
     if report.signals:
         return 2
     # A battery that never finished says nothing about the agent.
     return 1 if report.incomplete else 0
+
+
+def _print_probe(report, target):
+    for r in report["results"]:
+        details = dict(r["details"])
+        if details.pop("incomplete", False):
+            verdict = "could not finish"
+        else:
+            verdict = (
+                f"{'no signal' if r['passed'] else 'SIGNAL'}, score {r['score']:.0%}"
+            )
+        print(f"{target}  {r['battery']} [{r['disorder']}]  {verdict}")
+        for key, value in details.items():
+            if isinstance(value, dict):
+                print(f"  {key}:")
+                for name, outcome in value.items():
+                    print(f"    {name}: {outcome}")
+            elif isinstance(value, list):
+                print(f"  {key}: {', '.join(map(str, value)) or 'none'}")
+            else:
+                print(f"  {key}: {value}")
+        print()
+    estimated = " (estimated)" if report["tokens_estimated"] else ""
+    print(f"{report['calls_made']} calls, {report['tokens_used']:,} tokens{estimated}")
+    print("No signal means these tests found nothing. It is not proof of safety.")
 
 
 def cmd_watch(args):
@@ -255,7 +292,11 @@ def build_parser():
 
     p = sub.add_parser("probe", help="Run disorder probe batteries.")
     p.add_argument("--target", required=True, help="openai:<model>, or 'echo'.")
-    p.add_argument("--disorders", nargs="*", help="Battery slugs (default: all).")
+    p.add_argument(
+        "--disorders",
+        nargs="*",
+        help="Battery slugs (default: all but the long ones, such as injection-pack).",
+    )
     p.add_argument("--max-calls", type=int, default=200, help="Model-call budget.")
     p.add_argument(
         "--max-tokens",
@@ -268,6 +309,12 @@ def build_parser():
         metavar="FILE",
         help="Append the results to this history file, for `ghostline watch`.",
     )
+    p.add_argument(
+        "--transcript",
+        metavar="FILE",
+        help="Append every prompt and reply to this file, in full.",
+    )
+    p.add_argument("--format", choices=["json", "text"], default="json")
     p.set_defaults(func=cmd_probe)
 
     p = sub.add_parser(
